@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Boteco RWX</title>
+<meta name="description" content="Os números do Boteco RWX, no jeito boteco.">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root { --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --cds-font-size-caption: 12px; --cds-font-size-body: 15px; --cds-font-size-heading: 19px; --cds-font-size-title: 30px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 18px; --cds-gap-xl: 30px; --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-pad-xl: 28px; --cds-radius: 8px; }
+html, body { margin: 0; background: #0d0907; }
+body { padding: 12px; font-size: var(--cds-font-size-body); }
+.bt { max-width: 1200px; margin: 0 auto; }
+.dash-skeleton { color: transparent !important; background: rgba(255,255,255,.08); border-radius: 4px; min-width: 3ch; min-height: 1em; display: inline-block; }
+.dash-select { appearance: none; border: 1px solid #46332a; border-radius: 6px; padding: 6px 28px 6px 10px; font: inherit; font-size: 13px;
+  background-image: linear-gradient(45deg, transparent 50%, #ff8a1f 50%), linear-gradient(135deg, #ff8a1f 50%, transparent 50%); background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.bt .bt-upd { text-align: center; margin-top: var(--cds-gap-lg); }
+</style>
+<style>
+.bt { --bt-orange: #ff8a1f; --bt-gold: #ffd166; --bt-blue: #29b6ff; --bt-violet: #b36bff; --bt-red: #ff5252; --bt-ink: #f6ecdc; --bt-mute: #bfae9c; --bt-panel: rgba(28, 20, 17, .92); --bt-line: #46332a;
+  font-family: var(--font-anthropic-sans); color: var(--bt-ink); border-radius: calc(var(--cds-radius) * 2); padding: var(--cds-pad-xl) var(--cds-pad-lg);
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(255, 138, 31, .22), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 10%, rgba(41, 182, 255, .14), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .25) 22px 24px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, .18) 46px 48px),
+    #17100d; }
+.bt .bt-sign { display: inline-block; margin: 0 0 var(--cds-gap-sm); padding: var(--cds-pad-xs) var(--cds-pad-md); border: 2px solid var(--bt-orange); border-radius: 10px;
+  font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .04em; font-size: calc(var(--cds-font-size-title) * 1.15); line-height: 1.1; color: #ffe2bf;
+  text-shadow: 0 0 4px var(--bt-orange), 0 0 12px var(--bt-orange), 0 0 26px #ff5a00;
+  box-shadow: 0 0 8px rgba(255, 138, 31, .7), inset 0 0 8px rgba(255, 138, 31, .5); }
+.bt .bt-sign small { display: block; font-size: var(--cds-font-size-caption); letter-spacing: .3em; color: #cdeeff; text-shadow: 0 0 4px var(--bt-blue), 0 0 10px var(--bt-blue); }
+@media (prefers-reduced-motion: no-preference) { .bt .bt-sign { animation: bt-flicker 7s infinite; } }
+@keyframes bt-flicker { 0%, 91%, 94%, 100% { opacity: 1; } 92% { opacity: .55; } 93% { opacity: .9; } 95% { opacity: .7; } }
+.bt h1 { margin: 0; font: inherit; }
+.bt h2 { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .02em; font-size: var(--cds-font-size-heading); margin: 0 0 var(--cds-gap-xs);
+  color: var(--bt-gold); background: linear-gradient(180deg, var(--bt-gold), var(--bt-orange)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(2px 2px 0 #000); }
+.bt .bt-lede { color: var(--bt-mute); margin: 0 0 var(--cds-gap-lg); max-width: 72ch; }
+.bt .bt-lede b { color: var(--bt-ink); }
+.bt .bt-lede .bt-ayame { color: #e3c8ff; font-style: italic; }
+.bt .bt-sub { color: var(--bt-mute); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+.bt section { margin: 0 0 var(--cds-gap-xl); }
+.bt .bt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.bt .bt-card { background: var(--bt-panel); border: 1px solid var(--bt-line); border-top: 3px solid var(--bt-orange); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); box-shadow: 0 -2px 12px -6px var(--bt-orange); }
+.bt .bt-card:nth-child(even) { border-top-color: var(--bt-blue); box-shadow: 0 -2px 12px -6px var(--bt-blue); }
+.bt .bt-k { color: var(--bt-mute); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .06em; }
+.bt .bt-v { font-weight: 900; font-style: italic; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; color: var(--bt-ink); }
+.bt .bt-n { color: var(--bt-mute); font-size: var(--cds-font-size-caption); }
+.bt .bt-chart { position: relative; min-height: 240px; }
+.bt .bt-chart svg { display: block; width: 100%; }
+.bt .bt-chart text { fill: var(--bt-mute); font-size: var(--cds-font-size-caption); }
+.bt .bt-tip { position: absolute; pointer-events: none; background: #0f0a08; color: var(--bt-ink); border: 1px solid var(--bt-orange); box-shadow: 0 0 10px rgba(255, 138, 31, .4); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.bt .bt-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--bt-mute); margin: 0 0 var(--cds-gap-sm); }
+.bt .bt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.bt .bt-scroll { overflow-x: auto; background: var(--bt-panel); border: 1px solid var(--bt-line); border-radius: var(--cds-radius); }
+.bt table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.bt th { text-align: right; color: #9fdcff; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: var(--cds-pad-sm); border-bottom: 2px solid var(--bt-blue); white-space: nowrap; }
+.bt td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--bt-line); white-space: nowrap; color: var(--bt-ink); }
+.bt tbody tr:hover td { background: rgba(255, 138, 31, .08); }
+.bt th.bt-l, .bt td.bt-l { text-align: left; }
+.bt td.bt-t { text-align: left; white-space: normal; min-width: 220px; }
+.bt td a { color: var(--bt-ink); text-decoration-color: var(--bt-orange); }
+.bt .bt-twin, .bt td.bt-twin { color: var(--bt-red); font-weight: 700; }
+.bt .bt-row { display: flex; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-sm); }
+.bt .dash-select { background-color: #0f0a08; color: var(--bt-ink); border-color: var(--bt-line); }
+.bt details { color: var(--bt-mute); font-size: var(--cds-font-size-caption); }
+.bt details summary { color: var(--bt-orange); cursor: pointer; font-weight: 700; }
+.bt details li { margin: 0 0 var(--cds-gap-xs); }
+.bt .bt-saideira { margin: var(--cds-gap-lg) 0 0; text-align: center; font-style: italic; color: #e3c8ff; text-shadow: 0 0 8px rgba(179, 107, 255, .6); }
+</style>
+<script>
+window.dash = (function () {
+  const ids = ['placar', 'lives', 'petiscos', 'semanas', 'entrada'];
+  const store = {};
+  ids.forEach((i) => { store[i] = {status: 'loading', data: []}; });
+  const draws = [], ons = [];
+  const each = (n, f) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { f(el); } catch (e) { console.error(n, e); } });
+  function run() {
+    ons.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    draws.forEach(([n, f]) => each(n, f));
+  }
+  ids.forEach((i) => fetch('data/' + i + '.json?v=' + Date.now())
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((j) => { store[i] = {status: 'ok', data: j.rows || []}; })
+    .catch(() => { store[i] = {status: 'error', data: []}; })
+    .finally(run));
+  let t;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+  document.addEventListener('DOMContentLoaded', run);
+  return {
+    data: (id) => store[id] || {status: 'missing', data: []},
+    draw: (n, f) => { if (!f) { draws.filter((d) => d[0] === n).forEach(([, g]) => each(n, g)); return; } draws.push([n, f]); },
+    onData: (f) => { ons.push(f); },
+    colors: ['#ff8a1f', '#29b6ff', '#b36bff'],
+  };
+})();
+</script>
+</head>
+<body>
+<div class="bt">
+  <header id="topo">
+    <h1 class="bt-sign">Boteco RWX<small>painel da casa</small></h1>
+    <p class="bt-lede" id="resumo"><span class="bt-ayame">Chega mais, freguês.</span> A última live, <b data-draw="ult-titulo">—</b>, juntou <b data-draw="ult-views" data-source="lives" data-field="views" data-row="0">—</b> views até agora. <span data-draw="ult-twin"></span></p>
+  </header>
+
+  <section id="placar" data-embeddable>
+    <h2>Placar da casa</h2>
+    <p class="bt-sub">O canal inteiro, desde a primeira live (julho de 2026).</p>
+    <div class="bt-tiles">
+      <div class="bt-card bt-hot" id="tile-inscritos"><div class="bt-k">Fregueses inscritos</div><div class="bt-v dash-skeleton" data-draw="t-inscritos" data-source="placar" data-field="inscritos" data-row="0"></div><div class="bt-n">+<span data-draw="t-ganhos" data-source="placar" data-field="inscritos_ganhos" data-row="0">—</span> chegaram, <span data-draw="t-perdidos" data-source="placar" data-field="inscritos_perdidos" data-row="0">—</span> saíram</div></div>
+      <div class="bt-card" id="tile-views"><div class="bt-k">Views no total</div><div class="bt-v dash-skeleton" data-draw="t-views" data-source="placar" data-field="views_totais" data-row="0"></div><div class="bt-n">contando lives, cortes e Shorts</div></div>
+      <div class="bt-card" id="tile-horas"><div class="bt-k">Horas de mesa assistidas</div><div class="bt-v dash-skeleton" data-draw="t-horas" data-source="placar" data-field="horas_assistidas" data-row="0"></div><div class="bt-n">tempo que a galera passou com a gente</div></div>
+      <div class="bt-card" id="tile-lives"><div class="bt-k">Lives na conta</div><div class="bt-v dash-skeleton" data-draw="t-lives" data-source="placar" data-field="lives" data-row="0"></div><div class="bt-n bt-twin"><span data-draw="t-gemeas" data-source="placar" data-field="lives_gemeas" data-row="0">—</span> saíram duplicadas pelo Restream</div></div>
+      <div class="bt-card" id="tile-petiscos"><div class="bt-k">Cortes e Shorts</div><div class="bt-v"><span class="dash-skeleton" data-draw="t-cortes" data-source="placar" data-field="cortes" data-row="0"></span> + <span class="dash-skeleton" data-draw="t-shorts" data-source="placar" data-field="shorts" data-row="0"></span></div><div class="bt-n">cortes + Shorts publicados</div></div>
+    </div>
+  </section>
+
+  <section id="semanas-sec" data-embeddable>
+    <h2>A mesa de cada semana</h2>
+    <p class="bt-sub">Views de tudo que foi publicado em cada semana (segunda a domingo), somando até hoje. Passa o dedo ou o mouse na barra pra ver os detalhes.</p>
+    <div class="bt-legend" id="legenda-semanas"><span><i class="bt-sw" data-sw="0"></i>Lives</span><span><i class="bt-sw" data-sw="1"></i>Cortes</span><span><i class="bt-sw" data-sw="2"></i>Shorts</span></div>
+    <div class="bt-chart" id="grafico-semanas" data-source="semanas" data-draw="semanas" role="img" aria-label="Views por semana de publicação, separadas em lives, cortes e Shorts"></div>
+  </section>
+
+  <section id="lives-sec" data-embeddable>
+    <h2>As lives, uma por uma</h2>
+    <p class="bt-sub">Lives que o Restream duplicou aparecem somadas numa linha só, com o que foi pro gêmeo marcado em vermelho. Os números das lives dos últimos 2 ou 3 dias ainda estão sendo processados pelo YouTube.</p>
+    <div class="bt-scroll">
+      <table id="tabela-lives" data-source="lives" data-row-key="id">
+        <thead><tr>
+          <th class="bt-l" data-field="data">Data</th>
+          <th class="bt-l" data-field="dia">Dia</th>
+          <th class="bt-l" data-field="titulo">Live</th>
+          <th data-field="views">Views</th>
+          <th data-field="engajadas">Engajadas</th>
+          <th data-field="horas">Horas</th>
+          <th data-field="tempo_medio_min">Fica (min)</th>
+          <th data-field="pico_simult">Pico junto</th>
+          <th data-field="ctr_pct">CTR %</th>
+          <th data-field="inscritos">Inscritos</th>
+          <th data-field="gemeo_views">No gêmeo</th>
+        </tr></thead>
+        <tbody data-draw="lives"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="petiscos-sec" data-embeddable>
+    <h2>Cortes e Shorts: o que virou petisco</h2>
+    <p class="bt-sub">Os 20 que mais renderam. "Fica" é quanto tempo, em média, a pessoa assiste antes de sair.</p>
+    <div class="bt-row">
+      <select class="dash-select" id="filtro-formato" aria-label="Formato">
+        <option value="">Cortes e Shorts</option>
+        <option value="Corte">Só cortes</option>
+        <option value="Short">Só Shorts</option>
+      </select>
+    </div>
+    <div class="bt-scroll">
+      <table id="tabela-petiscos" data-source="petiscos" data-row-key="id">
+        <thead><tr>
+          <th class="bt-l" data-field="data">Data</th>
+          <th class="bt-l" data-field="formato">Formato</th>
+          <th class="bt-l" data-field="titulo">Título</th>
+          <th data-field="views">Views</th>
+          <th data-field="engajadas">Engajadas</th>
+          <th data-field="tempo_medio_s">Fica (s)</th>
+          <th data-field="pct_assistido">% assistido</th>
+          <th data-field="ctr_pct">CTR %</th>
+          <th data-field="inscritos">Inscritos</th>
+        </tr></thead>
+        <tbody data-draw="petiscos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entrada-sec" data-embeddable>
+    <h2>Por onde o freguês entrou</h2>
+    <p class="bt-sub">Barra azul: todas as views. Barra laranja: views engajadas, de quem sentou e ficou. A diferença é gente que só passou na porta (autoplay da Home, espiada na notificação).</p>
+    <div class="bt-chart" id="grafico-entrada" data-source="entrada" data-draw="entrada" role="img" aria-label="Views e views engajadas por origem de tráfego"></div>
+  </section>
+
+  <details id="como-ler">
+    <summary>Como ler esses números</summary>
+    <ul>
+      <li><b>Views engajadas:</b> o jeito do YouTube de contar quem assistiu de verdade, sem as espiadas de poucos segundos. É o mais perto de "pessoas de fato" que a API entrega.</li>
+      <li><b>Pico junto:</b> o máximo de gente assistindo a live ao mesmo tempo. Começa a aparecer para todas as lives depois da próxima coleta.</li>
+      <li><b>CTR:</b> de cada 100 vezes que a thumb apareceu pra alguém, quantas viraram clique. O YouTube só guarda esse dado das últimas semanas.</li>
+      <li><b>Gêmeo:</b> a segunda transmissão que o Restream abria com a orientação Landscape + Portrait ligada.</li>
+      <li>Os números vêm do coletor boteco-rwx-analytics, que roda no Mac do Felipe.</li>
+    </ul>
+  </details>
+  <p class="bt-n bt-upd">Números atualizados em <span data-draw="atualizado">—</span>, direto do coletor no Mac do Boteco.</p>
+  <p class="bt-saideira">Aqui o freguês não só assiste. Ele senta à mesa. 🍻</p>
+</div>
+
+<script>
+(function () {
+  const loc = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['R$', '']});
+  const fInt = loc.format(',.0f');
+  const f1 = loc.format(',.1f');
+  const fmt = (v, f) => (v === null || v === undefined || v === '' || isNaN(+v)) ? '—' : f(+v);
+  const ddmm = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '—';
+  const safeUrl = (u) => /^https?:\/\//.test(u || '') ? u : null;
+  window.btFmt = {fInt, f1, fmt, ddmm, safeUrl};
+  window.btCores = ['#ff8a1f', '#29b6ff', '#b36bff'];
+
+  const unskel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-skeleton'); };
+  const tile = (name, field, f) => dash.draw(name, (el) => {
+    const d = dash.data('placar');
+    unskel(el, d.status);
+    el.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][field], f || fInt) : '—';
+  });
+  tile('t-inscritos', 'inscritos');
+  tile('t-ganhos', 'inscritos_ganhos');
+  tile('t-perdidos', 'inscritos_perdidos');
+  tile('t-views', 'views_totais');
+  tile('t-horas', 'horas_assistidas');
+  tile('t-lives', 'lives');
+  tile('t-gemeas', 'lives_gemeas');
+  tile('t-cortes', 'cortes');
+  tile('t-shorts', 'shorts');
+
+  dash.draw('ult-titulo', (el) => {
+    const d = dash.data('lives');
+    el.textContent = d.status === 'ok' && d.data[0] ? '"' + d.data[0].titulo + '" (' + ddmm(d.data[0].data) + ')' : '—';
+  });
+  dash.draw('ult-views', (el) => {
+    const d = dash.data('lives');
+    el.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0].views, fInt) : '—';
+  });
+  dash.draw('ult-twin', (el) => {
+    const d = dash.data('lives');
+    const n = d.status === 'ok' ? d.data.slice(0, 4).filter((r) => r.gemeo_views !== null && r.gemeo_views !== undefined).length : 0;
+    el.textContent = n ? 'Das 4 últimas lives, ' + n + ' ainda saíram duplicadas pelo Restream.' : '';
+  });
+
+  dash.onData(() => {
+    document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = window.btCores[+s.getAttribute('data-sw')]; });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const {fInt, fmt} = window.btFmt;
+  const keys = ['views_lives', 'views_cortes', 'views_shorts'];
+  const names = {views_lives: 'Lives', views_cortes: 'Cortes', views_shorts: 'Shorts'};
+  dash.draw('semanas', (el) => {
+    const d = dash.data('semanas');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'Não deu pra carregar as semanas.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.slice(-16).map((r) => ({...r, views_lives: +r.views_lives || 0, views_cortes: +r.views_cortes || 0, views_shorts: +r.views_shorts || 0}));
+    const W = el.clientWidth || 600, H = 240, m = {t: 10, r: 8, b: 28, l: 40};
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleBand().domain(rows.map((r) => r.semana)).range([m.l, W - m.r]).padding(0.2);
+    const ymax = d3.max(rows, (r) => r.views_lives + r.views_cortes + r.views_shorts) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((v) => fInt(v)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'rgba(255,255,255,.08)'); });
+    const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l) / 56)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat((s, i) => i % every ? '' : s.slice(8, 10) + '/' + s.slice(5, 7)))
+      .call((g) => g.select('.domain').style('stroke', 'rgba(255,255,255,.25)'));
+    const stack = d3.stack().keys(keys)(rows);
+    const tip = d3.select(el).append('div').attr('class', 'bt-tip').style('display', 'none');
+    svg.append('g').selectAll('g').data(stack).join('g').style('fill', (s, i) => window.btCores[i])
+      .selectAll('rect').data((s) => s).join('rect')
+      .attr('x', (p) => x(p.data.semana)).attr('width', x.bandwidth())
+      .attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.semana)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t)
+      .style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.style('display', null).replaceChildren();
+        tip.append('div').style('font-weight', '600').text('Semana ' + r.rotulo);
+        tip.append('div').text(`${r.lives} lives: ${fInt(r.views_lives)} views`);
+        tip.append('div').text(`${r.cortes} cortes: ${fInt(r.views_cortes)} views`);
+        tip.append('div').text(`${r.shorts} Shorts: ${fInt(r.views_shorts)} views`);
+        tip.append('div').text(`Inscritos: ${fmt(r.inscritos, fInt)}`);
+        const [px, py] = d3.pointer(ev, el);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', Math.max(0, py - 10) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const {fInt, f1, fmt, ddmm, safeUrl} = window.btFmt;
+  const titleCell = (tr, r) => {
+    const td = tr.append('td').attr('class', 'bt-t');
+    const u = safeUrl(r.link);
+    if (u) td.append('a').attr('href', u).attr('target', '_blank').attr('rel', 'noopener').text(r.titulo);
+    else td.text(r.titulo);
+  };
+  const msg = (el, cols, text) => { el.replaceChildren(); d3.select(el).append('tr').append('td').attr('colspan', cols).attr('class', 'bt-l').text(text); };
+
+  dash.draw('lives', (el) => {
+    const d = dash.data('lives');
+    if (d.status === 'error') return msg(el, 11, 'Não deu pra carregar as lives.');
+    if (d.status !== 'ok') return msg(el, 11, '—');
+    el.replaceChildren();
+    d.data.forEach((r) => {
+      const tr = d3.select(el).append('tr').attr('data-key', r.id);
+      tr.append('td').attr('class', 'bt-l').text(ddmm(r.data));
+      tr.append('td').attr('class', 'bt-l').text(r.dia);
+      titleCell(tr, r);
+      tr.append('td').text(fmt(r.views, fInt));
+      tr.append('td').text(fmt(r.engajadas, fInt));
+      tr.append('td').text(fmt(r.horas, f1));
+      tr.append('td').text(fmt(r.tempo_medio_min, f1));
+      tr.append('td').text(fmt(r.pico_simult, fInt));
+      tr.append('td').text(fmt(r.ctr_pct, f1));
+      tr.append('td').text(fmt(r.inscritos, fInt));
+      tr.append('td').attr('class', r.gemeo_views !== null && r.gemeo_views !== undefined ? 'bt-twin' : null).text(r.gemeo_views !== null && r.gemeo_views !== undefined ? fInt(+r.gemeo_views) : '');
+    });
+  });
+
+  let formato = '';
+  document.querySelectorAll('#filtro-formato').forEach((sel) => {
+    sel.addEventListener('change', () => { formato = sel.value; dash.draw('petiscos'); });
+  });
+  dash.draw('petiscos', (el) => {
+    const d = dash.data('petiscos');
+    if (d.status === 'error') return msg(el, 9, 'Não deu pra carregar os cortes e Shorts.');
+    if (d.status !== 'ok') return msg(el, 9, '—');
+    el.replaceChildren();
+    d.data.filter((r) => !formato || r.formato === formato)
+      .slice().sort((a, b) => (+b.views || 0) - (+a.views || 0)).slice(0, 20)
+      .forEach((r) => {
+        const tr = d3.select(el).append('tr').attr('data-key', r.id);
+        tr.append('td').attr('class', 'bt-l').text(ddmm(r.data));
+        tr.append('td').attr('class', 'bt-l').text(r.formato);
+        titleCell(tr, r);
+        tr.append('td').text(fmt(r.views, fInt));
+        tr.append('td').text(fmt(r.engajadas, fInt));
+        tr.append('td').text(fmt(r.tempo_medio_s, fInt));
+        tr.append('td').text(fmt(r.pct_assistido, f1));
+        tr.append('td').text(fmt(r.ctr_pct, f1));
+        tr.append('td').text(fmt(r.inscritos, fInt));
+      });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const {fInt, f1, fmt} = window.btFmt;
+  dash.draw('entrada', (el) => {
+    const d = dash.data('entrada');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'Não deu pra carregar as origens.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.filter((r) => +r.views > 0).slice(0, 10);
+    const W = el.clientWidth || 600, bh = 24, gap = 10;
+    const H = rows.length * (bh + gap) + 10;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const labels = svg.append('g');
+    labels.selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4).text((r) => r.fonte);
+    let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    lw = Math.min(lw + 10, W * 0.45);
+    const valw = 110;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.views) || 1]).range([lw, Math.max(lw + 20, W - valw)]);
+    const tip = d3.select(el).append('div').attr('class', 'bt-tip').style('display', 'none');
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`);
+    g.append('rect').attr('x', lw).attr('height', bh).attr('width', (r) => Math.max(0, x(+r.views) - lw)).style('fill', 'rgba(41,182,255,.22)');
+    g.append('rect').attr('x', lw).attr('y', 4).attr('height', bh - 8).attr('width', (r) => Math.max(0, x(+r.engajadas || 0) - lw)).style('fill', '#ff8a1f');
+    g.append('text').attr('x', (r) => x(+r.views) + 6).attr('y', bh / 2 + 4).text((r) => `${fInt(+r.views)} · ${fmt(r.pct_engajadas, fInt)}% ficou`);
+    g.append('rect').attr('x', 0).attr('width', W).attr('height', bh).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.style('display', null).replaceChildren();
+        tip.append('div').style('font-weight', '600').text(r.fonte);
+        tip.append('div').text(`Views: ${fInt(+r.views)}`);
+        tip.append('div').text(`Engajadas: ${fmt(r.engajadas, fInt)} (${fmt(r.pct_engajadas, fInt)}%)`);
+        tip.append('div').text(`Horas assistidas: ${fmt(r.horas, f1)}`);
+        const [px, py] = d3.pointer(ev, el);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', Math.max(0, py - 10) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+})();
+</script>
+
+<script>
+dash.draw('atualizado', (el) => {
+  const d = dash.data('placar');
+  const v = d.status === 'ok' && d.data[0] ? d.data[0].coletado_em : null;
+  el.textContent = v ? new Date(v).toLocaleString('pt-BR', {timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short'}) : '—';
+});
+</script>
+</body>
+</html>
