@@ -240,12 +240,12 @@
    "lives": 3,
    "views_lives": 156,
    "cortes": 29,
-   "views_cortes": 313,
+   "views_cortes": 314,
    "shorts": 14,
    "views_shorts": 257,
    "horas": 7.2,
    "inscritos": 0,
-   "views_total": 726
+   "views_total": 727
   },
   {
    "semana": "2026-12-14",
@@ -253,12 +253,12 @@
    "lives": 0,
    "views_lives": 0,
    "cortes": 2,
-   "views_cortes": 20,
+   "views_cortes": 22,
    "shorts": 0,
    "views_shorts": 0,
    "horas": 0.0,
    "inscritos": 0,
-   "views_total": 20
+   "views_total": 22
   }
  ],
  "meta": [
@@ -270,7 +270,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-15T05:42:42.118689-03:00"
+   "value": "2026-12-15T08:58:21.939883-03:00"
   },
   {
    "label": "Entrada",
