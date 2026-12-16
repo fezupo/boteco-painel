@@ -2,66 +2,66 @@
  "rows": [
   {
    "fonte": "Home e feed de inscrições",
-   "views": 4313,
-   "engajadas": 1066,
+   "views": 4438,
+   "engajadas": 1091,
    "pct_engajadas": 25.0,
-   "horas": 165.8
+   "horas": 167.4
   },
   {
    "fonte": "Pesquisa do YouTube",
-   "views": 467,
-   "engajadas": 211,
+   "views": 480,
+   "engajadas": 215,
    "pct_engajadas": 45.0,
    "horas": 23.7
   },
   {
    "fonte": "Feed de Shorts",
-   "views": 399,
-   "engajadas": 132,
-   "pct_engajadas": 33.0,
+   "views": 416,
+   "engajadas": 134,
+   "pct_engajadas": 32.0,
    "horas": 0.9
   },
   {
    "fonte": "Vídeos sugeridos",
-   "views": 328,
-   "engajadas": 314,
-   "pct_engajadas": 96.0,
-   "horas": 48.5
+   "views": 377,
+   "engajadas": 358,
+   "pct_engajadas": 95.0,
+   "horas": 49.0
   },
   {
    "fonte": "Links de fora (WhatsApp, etc.)",
-   "views": 220,
-   "engajadas": 217,
+   "views": 222,
+   "engajadas": 219,
    "pct_engajadas": 99.0,
-   "horas": 34.2
+   "horas": 34.5
   },
   {
    "fonte": "Outras páginas do YouTube",
-   "views": 109,
-   "engajadas": 93,
-   "pct_engajadas": 85.0,
+   "views": 111,
+   "engajadas": 95,
+   "pct_engajadas": 86.0,
    "horas": 18.6
   },
   {
    "fonte": "Direto ou sem origem",
-   "views": 107,
-   "engajadas": 106,
-   "pct_engajadas": 99.0,
-   "horas": 9.6
+   "views": 109,
+   "engajadas": 107,
+   "pct_engajadas": 98.0,
+   "horas": 9.7
   },
   {
    "fonte": "Página do canal",
-   "views": 105,
-   "engajadas": 92,
+   "views": 106,
+   "engajadas": 93,
    "pct_engajadas": 88.0,
    "horas": 24.4
   },
   {
    "fonte": "Notificações",
-   "views": 86,
-   "engajadas": 78,
+   "views": 91,
+   "engajadas": 83,
    "pct_engajadas": 91.0,
-   "horas": 29.3
+   "horas": 29.4
   },
   {
    "fonte": "IMMERSIVE_LIVE",
@@ -87,7 +87,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-15T09:02:26.750640-03:00"
+   "value": "2026-12-16T00:17:29.493780-03:00"
   },
   {
    "label": "Entrada",
