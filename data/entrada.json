@@ -2,17 +2,17 @@
  "rows": [
   {
    "fonte": "Home e feed de inscrições",
-   "views": 4436,
-   "engajadas": 1091,
-   "pct_engajadas": 25.0,
-   "horas": 167.4
+   "views": 4548,
+   "engajadas": 1110,
+   "pct_engajadas": 24.0,
+   "horas": 168.2
   },
   {
    "fonte": "Pesquisa do YouTube",
-   "views": 479,
-   "engajadas": 214,
+   "views": 485,
+   "engajadas": 217,
    "pct_engajadas": 45.0,
-   "horas": 23.7
+   "horas": 25.1
   },
   {
    "fonte": "Feed de Shorts",
@@ -23,17 +23,24 @@
   },
   {
    "fonte": "Vídeos sugeridos",
-   "views": 377,
-   "engajadas": 358,
+   "views": 392,
+   "engajadas": 371,
    "pct_engajadas": 95.0,
-   "horas": 49.0
+   "horas": 51.0
   },
   {
    "fonte": "Links de fora (WhatsApp, etc.)",
-   "views": 222,
-   "engajadas": 219,
+   "views": 223,
+   "engajadas": 220,
    "pct_engajadas": 99.0,
    "horas": 34.5
+  },
+  {
+   "fonte": "Página do canal",
+   "views": 110,
+   "engajadas": 96,
+   "pct_engajadas": 87.0,
+   "horas": 24.5
   },
   {
    "fonte": "Outras páginas do YouTube",
@@ -50,18 +57,11 @@
    "horas": 9.7
   },
   {
-   "fonte": "Página do canal",
-   "views": 107,
-   "engajadas": 94,
-   "pct_engajadas": 88.0,
-   "horas": 24.4
-  },
-  {
    "fonte": "Notificações",
-   "views": 91,
-   "engajadas": 83,
+   "views": 92,
+   "engajadas": 84,
    "pct_engajadas": 91.0,
-   "horas": 29.4
+   "horas": 29.5
   },
   {
    "fonte": "IMMERSIVE_LIVE",
@@ -72,8 +72,8 @@
   },
   {
    "fonte": "Playlists",
-   "views": 5,
-   "engajadas": 5,
+   "views": 6,
+   "engajadas": 6,
    "pct_engajadas": 100.0,
    "horas": 0.6
   }
@@ -87,7 +87,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-16T08:34:07.609903-03:00"
+   "value": "2026-12-16T17:26:23.684382-03:00"
   },
   {
    "label": "Entrada",

@@ -9,7 +9,7 @@
    "views_cortes": 0,
    "shorts": 0,
    "views_shorts": 0,
-   "horas": 40.0,
+   "horas": 40.1,
    "inscritos": 12,
    "views_total": 238
   },
@@ -212,14 +212,14 @@
    "semana": "2026-11-23",
    "rotulo": "23/11 a 29/11",
    "lives": 2,
-   "views_lives": 26,
+   "views_lives": 27,
    "cortes": 0,
    "views_cortes": 0,
    "shorts": 0,
    "views_shorts": 0,
    "horas": 0.4,
    "inscritos": 0,
-   "views_total": 26
+   "views_total": 27
   },
   {
    "semana": "2026-11-30",
@@ -227,38 +227,38 @@
    "lives": 2,
    "views_lives": 35,
    "cortes": 14,
-   "views_cortes": 23,
+   "views_cortes": 25,
    "shorts": 8,
-   "views_shorts": 290,
+   "views_shorts": 293,
    "horas": 6.6,
    "inscritos": 0,
-   "views_total": 348
+   "views_total": 353
   },
   {
    "semana": "2026-12-07",
    "rotulo": "07/12 a 13/12",
    "lives": 3,
-   "views_lives": 158,
-   "cortes": 27,
-   "views_cortes": 342,
+   "views_lives": 159,
+   "cortes": 25,
+   "views_cortes": 345,
    "shorts": 14,
-   "views_shorts": 261,
-   "horas": 9.7,
-   "inscritos": 0,
-   "views_total": 761
+   "views_shorts": 263,
+   "horas": 13.3,
+   "inscritos": 1,
+   "views_total": 767
   },
   {
    "semana": "2026-12-14",
    "rotulo": "14/12 a 20/12",
    "lives": 0,
    "views_lives": 0,
-   "cortes": 4,
-   "views_cortes": 54,
+   "cortes": 6,
+   "views_cortes": 63,
    "shorts": 0,
    "views_shorts": 0,
-   "horas": 0.0,
+   "horas": 0.6,
    "inscritos": 0,
-   "views_total": 54
+   "views_total": 63
   }
  ],
  "meta": [
@@ -270,7 +270,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-16T08:34:07.609903-03:00"
+   "value": "2026-12-16T17:26:23.684382-03:00"
   },
   {
    "label": "Entrada",
