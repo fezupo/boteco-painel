@@ -25,7 +25,7 @@
    "dia": "sáb",
    "hora": "20:38",
    "titulo": "🍻 É sábado! A pauta foi pro caralho e a resenha tá solta | Boteco RWX",
-   "views": 50,
+   "views": 52,
    "engajadas": 18,
    "horas": 2.1,
    "tempo_medio_min": 7.0,
@@ -107,8 +107,8 @@
    "tempo_medio_min": 1.7,
    "media_simult": null,
    "pico_simult": null,
-   "impressoes": 17,
-   "ctr_pct": 5.9,
+   "impressoes": 16,
+   "ctr_pct": 0.0,
    "inscritos": 0,
    "chat": null,
    "gemeo_views": null,
@@ -145,7 +145,7 @@
    "tempo_medio_min": 21.4,
    "media_simult": null,
    "pico_simult": null,
-   "impressoes": 22,
+   "impressoes": 18,
    "ctr_pct": 0.0,
    "inscritos": 1,
    "chat": null,
@@ -827,7 +827,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-16T00:17:29.493780-03:00"
+   "value": "2026-12-16T08:34:07.609903-03:00"
   },
   {
    "label": "Entrada",
