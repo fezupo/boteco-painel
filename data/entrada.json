@@ -9,9 +9,9 @@
   },
   {
    "fonte": "Pesquisa do YouTube",
-   "views": 485,
+   "views": 488,
    "engajadas": 217,
-   "pct_engajadas": 45.0,
+   "pct_engajadas": 44.0,
    "horas": 25.1
   },
   {
@@ -23,9 +23,9 @@
   },
   {
    "fonte": "Vídeos sugeridos",
-   "views": 392,
-   "engajadas": 371,
-   "pct_engajadas": 95.0,
+   "views": 394,
+   "engajadas": 372,
+   "pct_engajadas": 94.0,
    "horas": 51.0
   },
   {
@@ -51,10 +51,10 @@
   },
   {
    "fonte": "Direto ou sem origem",
-   "views": 109,
-   "engajadas": 107,
-   "pct_engajadas": 98.0,
-   "horas": 9.7
+   "views": 107,
+   "engajadas": 106,
+   "pct_engajadas": 99.0,
+   "horas": 9.6
   },
   {
    "fonte": "Notificações",
@@ -87,7 +87,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-16T17:26:23.684382-03:00"
+   "value": "2026-12-17T14:21:13.795533-03:00"
   },
   {
    "label": "Entrada",
