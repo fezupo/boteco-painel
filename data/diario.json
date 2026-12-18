@@ -849,7 +849,7 @@
   },
   {
    "dia": "2026-12-13",
-   "views": 216,
+   "views": 219,
    "engajadas": 86,
    "horas": 2.5,
    "inscritos": 0
@@ -860,6 +860,13 @@
    "engajadas": 40,
    "horas": 4.2,
    "inscritos": 1
+  },
+  {
+   "dia": "2026-12-15",
+   "views": 70,
+   "engajadas": 21,
+   "horas": 0.6,
+   "inscritos": 0
   }
  ],
  "meta": [
@@ -871,7 +878,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-17T14:21:13.795533-03:00"
+   "value": "2026-12-18T13:57:03.462512-03:00"
   },
   {
    "label": "Entrada",

@@ -2,15 +2,15 @@
  "rows": [
   {
    "fonte": "Home e feed de inscrições",
-   "views": 4548,
-   "engajadas": 1110,
+   "views": 4594,
+   "engajadas": 1116,
    "pct_engajadas": 24.0,
-   "horas": 168.2
+   "horas": 168.3
   },
   {
    "fonte": "Pesquisa do YouTube",
-   "views": 488,
-   "engajadas": 217,
+   "views": 496,
+   "engajadas": 219,
    "pct_engajadas": 44.0,
    "horas": 25.1
   },
@@ -23,10 +23,10 @@
   },
   {
    "fonte": "Vídeos sugeridos",
-   "views": 394,
-   "engajadas": 372,
+   "views": 406,
+   "engajadas": 383,
    "pct_engajadas": 94.0,
-   "horas": 51.0
+   "horas": 51.1
   },
   {
    "fonte": "Links de fora (WhatsApp, etc.)",
@@ -58,10 +58,10 @@
   },
   {
    "fonte": "Notificações",
-   "views": 92,
-   "engajadas": 84,
+   "views": 93,
+   "engajadas": 85,
    "pct_engajadas": 91.0,
-   "horas": 29.5
+   "horas": 29.6
   },
   {
    "fonte": "IMMERSIVE_LIVE",
@@ -72,10 +72,10 @@
   },
   {
    "fonte": "Playlists",
-   "views": 6,
-   "engajadas": 6,
+   "views": 7,
+   "engajadas": 7,
    "pct_engajadas": 100.0,
-   "horas": 0.6
+   "horas": 0.8
   }
  ],
  "meta": [
@@ -87,7 +87,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-17T14:21:13.795533-03:00"
+   "value": "2026-12-18T13:57:03.462512-03:00"
   },
   {
    "label": "Entrada",
