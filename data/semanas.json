@@ -253,12 +253,12 @@
    "lives": 0,
    "views_lives": 0,
    "cortes": 10,
-   "views_cortes": 99,
+   "views_cortes": 106,
    "shorts": 0,
    "views_shorts": 0,
    "horas": 1.1,
    "inscritos": 0,
-   "views_total": 99
+   "views_total": 106
   }
  ],
  "meta": [
@@ -270,7 +270,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-18T13:57:03.462512-03:00"
+   "value": "2026-12-18T15:30:03.889642-03:00"
   },
   {
    "label": "Entrada",
