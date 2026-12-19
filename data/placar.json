@@ -2,15 +2,15 @@
  "rows": [
   {
    "inscritos": 65,
-   "views_totais": 5864,
-   "horas_assistidas": 367.0,
+   "views_totais": 5921,
+   "horas_assistidas": 369.0,
    "inscritos_ganhos": 73,
    "inscritos_perdidos": 8,
-   "lives": 43,
+   "lives": 44,
    "cortes": 47,
    "shorts": 23,
    "lives_gemeas": 18,
-   "coletado_em": "2026-12-18T15:30:03.889642-03:00"
+   "coletado_em": "2026-12-19T08:44:51.959276-03:00"
   }
  ],
  "meta": [
@@ -22,7 +22,7 @@
   },
   {
    "label": "Coleta",
-   "value": "2026-12-18T15:30:03.889642-03:00"
+   "value": "2026-12-19T08:44:51.959276-03:00"
   },
   {
    "label": "Entrada",
